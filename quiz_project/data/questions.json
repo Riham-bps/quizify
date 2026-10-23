@@ -2,24 +2,17 @@
   {
     "id": 1,
     "theme": "Python",
-    "question": "Quelle est la sortie de print(type(3)) ?",
+    "question": "Quel mot-clé permet de définir une fonction en Python ?",
     "options": [
-      "<class 'int'>",
-      "<class 'str'>",
-      "<class 'float'>",
-      "<class 'bool'>"
+      "def",
+      "function",
+      "func",
+      "define"
     ],
-    "reponse": "<class 'int'>"
+    "reponse": "def"
   },
   {
     "id": 2,
-    "theme": "Histoire",
-    "question": "En quelle année Christophe Colomb a-t-il découvert l'Amérique ?",
-    "options": ["1492", "1620", "1776", "1945"],
-    "reponse": "1492"
-  },
-  {
-    "id": 3,
     "theme": "Python",
     "question": "Quelle est la sortie de print(type(3)) ?",
     "options": [
@@ -31,10 +24,579 @@
     "reponse": "<class 'int'>"
   },
   {
+    "id": 3,
+    "theme": "Python",
+    "question": "Quel symbole sert à écrire un commentaire sur une ligne en Python ?",
+    "options": [
+      "#",
+      "//",
+      "<!-- -->",
+      "**"
+    ],
+    "reponse": "#"
+  },
+  {
     "id": 4,
+    "theme": "Python",
+    "question": "Quelle est la valeur de 2 ** 3 en Python ?",
+    "options": [
+      "6",
+      "8",
+      "9",
+      "5"
+    ],
+    "reponse": "8"
+  },
+  {
+    "id": 5,
+    "theme": "Python",
+    "question": "Quelle fonction donne la longueur d’une liste ?",
+    "options": [
+      "len()",
+      "size()",
+      "length()",
+      "countall()"
+    ],
+    "reponse": "len()"
+  },
+  {
+    "id": 6,
+    "theme": "Python",
+    "question": "Quelle structure stocke des paires clé-valeur ?",
+    "options": [
+      "dict",
+      "list",
+      "tuple",
+      "set"
+    ],
+    "reponse": "dict"
+  },
+  {
+    "id": 7,
+    "theme": "Python",
+    "question": "Que retourne 7 // 2 en Python ?",
+    "options": [
+      "3",
+      "3.5",
+      "4",
+      "1"
+    ],
+    "reponse": "3"
+  },
+  {
+    "id": 8,
+    "theme": "Python",
+    "question": "Quelle méthode ajoute un élément à la fin d’une liste ?",
+    "options": [
+      "append()",
+      "addlast()",
+      "push()",
+      "extendone()"
+    ],
+    "reponse": "append()"
+  },
+  {
+    "id": 9,
+    "theme": "Python",
+    "question": "Quel est le résultat de bool(0) ?",
+    "options": [
+      "False",
+      "True",
+      "0",
+      "None"
+    ],
+    "reponse": "False"
+  },
+  {
+    "id": 10,
+    "theme": "Python",
+    "question": "Que produit list(range(3)) ?",
+    "options": [
+      "[0, 1, 2]",
+      "[1, 2, 3]",
+      "[0, 1, 2, 3]",
+      "[3]"
+    ],
+    "reponse": "[0, 1, 2]"
+  },
+  {
+    "id": 11,
     "theme": "Histoire",
-    "question": "En quelle année Christophe Colomb a-t-il découvert l'Amérique ?",
-    "options": ["1492", "1620", "1776", "1945"],
+    "question": "En quelle année Christophe Colomb est-il arrivé dans les Caraïbes ?",
+    "options": [
+      "1492",
+      "1453",
+      "1515",
+      "1607"
+    ],
     "reponse": "1492"
+  },
+  {
+    "id": 12,
+    "theme": "Histoire",
+    "question": "En quelle année a commencé la Révolution française ?",
+    "options": [
+      "1789",
+      "1815",
+      "1776",
+      "1914"
+    ],
+    "reponse": "1789"
+  },
+  {
+    "id": 13,
+    "theme": "Histoire",
+    "question": "Quel empire avait Rome pour capitale ?",
+    "options": [
+      "Empire romain",
+      "Empire ottoman",
+      "Empire inca",
+      "Empire mongol"
+    ],
+    "reponse": "Empire romain"
+  },
+  {
+    "id": 14,
+    "theme": "Histoire",
+    "question": "Quel événement est associé au 11 novembre 1918 ?",
+    "options": [
+      "Armistice de la Première Guerre mondiale",
+      "Début de la Seconde Guerre mondiale",
+      "Chute du mur de Berlin",
+      "Révolution française"
+    ],
+    "reponse": "Armistice de la Première Guerre mondiale"
+  },
+  {
+    "id": 15,
+    "theme": "Histoire",
+    "question": "Qui était le premier empereur des Français ?",
+    "options": [
+      "Napoléon Bonaparte",
+      "Louis XIV",
+      "Charlemagne",
+      "Louis XVI"
+    ],
+    "reponse": "Napoléon Bonaparte"
+  },
+  {
+    "id": 16,
+    "theme": "Histoire",
+    "question": "En quelle année le mur de Berlin est-il tombé ?",
+    "options": [
+      "1989",
+      "1979",
+      "1999",
+      "1961"
+    ],
+    "reponse": "1989"
+  },
+  {
+    "id": 17,
+    "theme": "Histoire",
+    "question": "Quelle civilisation a construit les pyramides de Gizeh ?",
+    "options": [
+      "Égypte antique",
+      "Grèce antique",
+      "Empire romain",
+      "Mayas"
+    ],
+    "reponse": "Égypte antique"
+  },
+  {
+    "id": 18,
+    "theme": "Histoire",
+    "question": "En quelle année a commencé la Seconde Guerre mondiale en Europe ?",
+    "options": [
+      "1939",
+      "1918",
+      "1945",
+      "1929"
+    ],
+    "reponse": "1939"
+  },
+  {
+    "id": 19,
+    "theme": "Histoire",
+    "question": "Quel pays a proclamé son indépendance en 1776 ?",
+    "options": [
+      "États-Unis",
+      "Canada",
+      "Brésil",
+      "Inde"
+    ],
+    "reponse": "États-Unis"
+  },
+  {
+    "id": 20,
+    "theme": "Histoire",
+    "question": "Quel navigateur a dirigé la première expédition ayant effectué le tour du monde, achevée après sa mort ?",
+    "options": [
+      "Fernand de Magellan",
+      "Christophe Colomb",
+      "Vasco de Gama",
+      "James Cook"
+    ],
+    "reponse": "Fernand de Magellan"
+  },
+  {
+    "id": 21,
+    "theme": "Géographie",
+    "question": "Quelle est la capitale du Maroc ?",
+    "options": [
+      "Rabat",
+      "Casablanca",
+      "Marrakech",
+      "Fès"
+    ],
+    "reponse": "Rabat"
+  },
+  {
+    "id": 22,
+    "theme": "Géographie",
+    "question": "Quel est le plus grand océan du monde ?",
+    "options": [
+      "Océan Pacifique",
+      "Océan Atlantique",
+      "Océan Indien",
+      "Océan Arctique"
+    ],
+    "reponse": "Océan Pacifique"
+  },
+  {
+    "id": 23,
+    "theme": "Géographie",
+    "question": "Sur quel continent se trouve le Pérou ?",
+    "options": [
+      "Amérique du Sud",
+      "Afrique",
+      "Asie",
+      "Europe"
+    ],
+    "reponse": "Amérique du Sud"
+  },
+  {
+    "id": 24,
+    "theme": "Géographie",
+    "question": "Quelle est la capitale du Japon ?",
+    "options": [
+      "Tokyo",
+      "Osaka",
+      "Kyoto",
+      "Nagoya"
+    ],
+    "reponse": "Tokyo"
+  },
+  {
+    "id": 25,
+    "theme": "Géographie",
+    "question": "Quel fleuve traverse Paris ?",
+    "options": [
+      "Seine",
+      "Loire",
+      "Rhône",
+      "Garonne"
+    ],
+    "reponse": "Seine"
+  },
+  {
+    "id": 26,
+    "theme": "Géographie",
+    "question": "Quel pays a la forme d’une botte sur une carte ?",
+    "options": [
+      "Italie",
+      "Espagne",
+      "Grèce",
+      "Portugal"
+    ],
+    "reponse": "Italie"
+  },
+  {
+    "id": 27,
+    "theme": "Géographie",
+    "question": "Quelle chaîne de montagnes sépare notamment la France et l’Espagne ?",
+    "options": [
+      "Pyrénées",
+      "Alpes",
+      "Andes",
+      "Himalaya"
+    ],
+    "reponse": "Pyrénées"
+  },
+  {
+    "id": 28,
+    "theme": "Géographie",
+    "question": "Sur quel continent se trouve le Kenya ?",
+    "options": [
+      "Afrique",
+      "Asie",
+      "Europe",
+      "Océanie"
+    ],
+    "reponse": "Afrique"
+  },
+  {
+    "id": 29,
+    "theme": "Géographie",
+    "question": "Quelle est la capitale du Canada ?",
+    "options": [
+      "Ottawa",
+      "Toronto",
+      "Montréal",
+      "Vancouver"
+    ],
+    "reponse": "Ottawa"
+  },
+  {
+    "id": 30,
+    "theme": "Géographie",
+    "question": "Quel désert s’étend sur une grande partie de l’Afrique du Nord ?",
+    "options": [
+      "Sahara",
+      "Gobi",
+      "Atacama",
+      "Kalahari"
+    ],
+    "reponse": "Sahara"
+  },
+  {
+    "id": 31,
+    "theme": "Sciences",
+    "question": "Quelle est la formule chimique de l’eau ?",
+    "options": [
+      "H2O",
+      "CO2",
+      "O2",
+      "NaCl"
+    ],
+    "reponse": "H2O"
+  },
+  {
+    "id": 32,
+    "theme": "Sciences",
+    "question": "Quelle planète est la plus proche du Soleil ?",
+    "options": [
+      "Mercure",
+      "Vénus",
+      "Terre",
+      "Mars"
+    ],
+    "reponse": "Mercure"
+  },
+  {
+    "id": 33,
+    "theme": "Sciences",
+    "question": "Quel organe pompe le sang dans le corps humain ?",
+    "options": [
+      "Cœur",
+      "Foie",
+      "Poumon",
+      "Rein"
+    ],
+    "reponse": "Cœur"
+  },
+  {
+    "id": 34,
+    "theme": "Sciences",
+    "question": "Quel gaz les plantes absorbent-elles principalement lors de la photosynthèse ?",
+    "options": [
+      "Dioxyde de carbone",
+      "Oxygène",
+      "Hélium",
+      "Hydrogène"
+    ],
+    "reponse": "Dioxyde de carbone"
+  },
+  {
+    "id": 35,
+    "theme": "Sciences",
+    "question": "Quelle force attire les objets vers la Terre ?",
+    "options": [
+      "Gravitation",
+      "Magnétisme",
+      "Frottement",
+      "Poussée d’Archimède"
+    ],
+    "reponse": "Gravitation"
+  },
+  {
+    "id": 36,
+    "theme": "Sciences",
+    "question": "Combien de chromosomes possède normalement une cellule somatique humaine ?",
+    "options": [
+      "46",
+      "23",
+      "44",
+      "48"
+    ],
+    "reponse": "46"
+  },
+  {
+    "id": 37,
+    "theme": "Sciences",
+    "question": "Quelle est l’unité SI de la force ?",
+    "options": [
+      "Newton",
+      "Joule",
+      "Watt",
+      "Pascal"
+    ],
+    "reponse": "Newton"
+  },
+  {
+    "id": 38,
+    "theme": "Sciences",
+    "question": "Quel état de la matière possède un volume défini mais pas de forme propre ?",
+    "options": [
+      "Liquide",
+      "Solide",
+      "Gaz",
+      "Plasma"
+    ],
+    "reponse": "Liquide"
+  },
+  {
+    "id": 39,
+    "theme": "Sciences",
+    "question": "Quel instrument mesure la température ?",
+    "options": [
+      "Thermomètre",
+      "Baromètre",
+      "Anémomètre",
+      "Voltmètre"
+    ],
+    "reponse": "Thermomètre"
+  },
+  {
+    "id": 40,
+    "theme": "Sciences",
+    "question": "Quel est le symbole chimique de l’or ?",
+    "options": [
+      "Au",
+      "Ag",
+      "Fe",
+      "O"
+    ],
+    "reponse": "Au"
+  },
+  {
+    "id": 41,
+    "theme": "Mathématiques",
+    "question": "Combien font 7 × 8 ?",
+    "options": [
+      "56",
+      "54",
+      "64",
+      "48"
+    ],
+    "reponse": "56"
+  },
+  {
+    "id": 42,
+    "theme": "Mathématiques",
+    "question": "Quelle est la racine carrée de 81 ?",
+    "options": [
+      "9",
+      "8",
+      "7",
+      "10"
+    ],
+    "reponse": "9"
+  },
+  {
+    "id": 43,
+    "theme": "Mathématiques",
+    "question": "Combien vaut 15 % de 200 ?",
+    "options": [
+      "30",
+      "15",
+      "20",
+      "45"
+    ],
+    "reponse": "30"
+  },
+  {
+    "id": 44,
+    "theme": "Mathématiques",
+    "question": "Quelle est la valeur de π arrondie à deux décimales ?",
+    "options": [
+      "3,14",
+      "3,41",
+      "2,14",
+      "3,04"
+    ],
+    "reponse": "3,14"
+  },
+  {
+    "id": 45,
+    "theme": "Mathématiques",
+    "question": "Que vaut 2 + 3 × 4 ?",
+    "options": [
+      "14",
+      "20",
+      "24",
+      "11"
+    ],
+    "reponse": "14"
+  },
+  {
+    "id": 46,
+    "theme": "Mathématiques",
+    "question": "Quelle est la somme des angles intérieurs d’un triangle ?",
+    "options": [
+      "180°",
+      "90°",
+      "270°",
+      "360°"
+    ],
+    "reponse": "180°"
+  },
+  {
+    "id": 47,
+    "theme": "Mathématiques",
+    "question": "Quelle est la solution de 3x = 12 ?",
+    "options": [
+      "4",
+      "3",
+      "6",
+      "9"
+    ],
+    "reponse": "4"
+  },
+  {
+    "id": 48,
+    "theme": "Mathématiques",
+    "question": "Combien vaut 5² ?",
+    "options": [
+      "25",
+      "10",
+      "15",
+      "125"
+    ],
+    "reponse": "25"
+  },
+  {
+    "id": 49,
+    "theme": "Mathématiques",
+    "question": "Quel nombre est premier ?",
+    "options": [
+      "13",
+      "15",
+      "21",
+      "27"
+    ],
+    "reponse": "13"
+  },
+  {
+    "id": 50,
+    "theme": "Mathématiques",
+    "question": "Quelle est l’aire d’un rectangle de 6 cm sur 4 cm ?",
+    "options": [
+      "24 cm²",
+      "20 cm²",
+      "10 cm²",
+      "12 cm²"
+    ],
+    "reponse": "24 cm²"
   }
 ]

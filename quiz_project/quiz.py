@@ -40,10 +40,11 @@ class Question:
 class Quiz:
     """classe Quiz qui contient les questions"""
 
-    def __init__(self, questions_lst: list[Question]):
+    def __init__(self, questions_lst: list[Question], theme: str):
         self.questions_lst = questions_lst
         self.reponses_justes = []
         self.reponses_fausses = []
+        self.theme = theme
 
     def lancer_quiz(self):
         """Poser la totalité des questions du quiz"""
@@ -64,12 +65,13 @@ class Quiz:
         score = len(self.reponses_justes) / len(self.questions_lst) * 100
         return round(score, 2)
 
-    def voir_resultats(self):
-        """Voir les résultats du joueur"""
+    def voir_resume(self):
+        """Voir le résumé de la partie"""
         total_q = len(self.questions_lst)
         total_q_justes = len(self.reponses_justes)
         total_q_fausses = len(self.reponses_fausses)
-        print("\n========== RESULTATS DE CETTE PARTIE ==========")
+        print(
+            f"\n========== RESULTATS DE CETTE PARTIE sous thème {self.theme} ==========")
         print(f"Score: {self.compter_score()}%")
         print("\nBonnes réponnes")
         for q in self.reponses_justes:
@@ -81,7 +83,7 @@ class Quiz:
         print("\n===============================================")
 
 
-def transformer_questions(data):
+def transformer_questions(data) -> list:
     """Transformer les questions JSON en liste de classes QUESTION"""
     questions_lst = []
     for dict_q in data:

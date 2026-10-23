@@ -5,6 +5,10 @@ Point d'entrée du programme
 
 from utils import importer_json, demander_choix
 from quiz import Quiz, transformer_questions
+import random
+
+NB_QUESTIONS_MIXTE = 10
+NB_QUESTIONS_THEME = 5
 
 
 def demander_nom():
@@ -24,17 +28,37 @@ def afficher_menu():
     print("3. Quitter")
 
 
+def choisir_theme(questions_lst):
+    """Choisir le thème du quiz"""
+    themes = sorted({q.theme for q in questions_lst})
+    themes.append("Mixte")
+    print("\nVeuillez choisir un thème parmi les suivants:")
+    for i, theme in enumerate(themes, start=1):
+        print(f"{i}- {theme}")
+    choix = demander_choix("Votre choix: ", len(themes))
+    return themes[choix - 1]
+
+
 def lancer_partie():
-    """Importer les questions depuis JSON et lancer une partie de jeu"""
+    """Lancer une partie de jeu"""
     data = importer_json("data/questions.json", [])
     questions_lst = transformer_questions(data)
     if len(questions_lst) == 0:
         print("Aucune question n'est disponible."
               "La liste des questions est vide!")
-    quiz = Quiz(questions_lst)
+        return
+    theme = choisir_theme(questions_lst)
+    if theme == "Mixte":
+        questions_partie = questions_lst[:]
+        nb = NB_QUESTIONS_MIXTE
+    else:
+        questions_partie = [q for q in questions_lst if q.theme == theme]
+        nb = NB_QUESTIONS_THEME
+    random.shuffle(questions_partie)
+    questions_partie = questions_partie[:nb]
+    quiz = Quiz(questions_partie, theme)
     quiz.lancer_quiz()
-    print(f"Votre score est: {quiz.compter_score()}")
-    quiz.voir_resultats()
+    quiz.voir_resume()
 
 
 def main():
@@ -47,7 +71,6 @@ def main():
         afficher_menu()
         choix = demander_choix("Votre choix: ", 3)
         if choix == 1:
-            print("ff")
             lancer_partie()
         elif choix == 2:
             print("Bientot dispo")
