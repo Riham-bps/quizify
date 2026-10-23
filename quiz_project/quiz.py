@@ -3,7 +3,8 @@ Classes Quiz, Questions, etc
 
 """
 
-from utils import demander_choix, importer_json
+from utils import demander_choix
+from bonus.timer import limiter_temps, TEMPS_MAX
 import random
 
 NB_QUESTIONS_MIXTE = 10
@@ -26,7 +27,7 @@ class Question:
 
     def afficher_question(self) -> None:
         """Poser la question au joueur"""
-        print(f"{self.question}")
+        print(f"\n{self.question}")
         for i, option in enumerate(self.options):
             print(f"{i + 1}- {option}")
 
@@ -49,6 +50,23 @@ class Quiz:
         self.reponses_justes = []
         self.reponses_fausses = []
         self.theme = theme
+
+    # def lancer_quiz(self) -> None:
+    #     """Poser la totalité des questions du quiz"""
+    #     for q in self.questions_lst:
+    #         q.afficher_question()
+    #         print(f"Vous avez {TEMPS_MAX} secondes")
+    #         choix, duree, duree_lim = limiter_temps(
+    #             q.saisir_reponse, TEMPS_MAX)
+    #         if not duree_lim:
+    #             print(f"Temps écoulé")
+    #             self.reponses_fausses.append(q)
+    #         if q.verifier_reponse(choix):
+    #             print(f"Bonne réponse \n")
+    #             self.reponses_justes.append(q)
+    #         else:
+    #             print(f"Mauvaise réponse \n")
+    #             self.reponses_fausses.append(q)
 
     def lancer_quiz(self) -> None:
         """Poser la totalité des questions du quiz"""
@@ -77,14 +95,15 @@ class Quiz:
         print(
             f"\n == == == == == Résumé de votre partie sous "
             f"le thème {self.theme} == == == == ==")
-        print(f"Score: {self.compter_score()}%")
-        print("\nBonnes réponnes")
+        print(f"Score: {self.compter_score()}% \n")
+        print("\nBONNES REPONSES")
+        print("--------------------")
         for q in self.reponses_justes:
-            print(f"{q.question}")
-        print("\nMauvaises réponnes")
+            print(f"{q.question}\n")
+        print("\nMAUVAISES REPONSES")
+        print("--------------------")
         for q in self.reponses_fausses:
-            print(f"{q.question}")
-            print(f"La bonne réponse est : {q.reponse}")
+            print(f"{q.question} -> La bonne réponse est : {q.reponse}\n")
         print("\n===============================================")
 
 

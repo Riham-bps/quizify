@@ -42,6 +42,18 @@
         "score": 20.0,
         "date": "2026-10-23",
         "time": "17:26"
+      },
+      {
+        "theme": "Géographie",
+        "score": 40.0,
+        "date": "2026-10-23",
+        "time": "19:41"
+      },
+      {
+        "theme": "Géographie",
+        "score": 0.0,
+        "date": "2026-10-23",
+        "time": "19:49"
       }
     ]
   },
@@ -52,6 +64,68 @@
         "score": 40.0,
         "date": "2026-10-23",
         "time": "16:48"
+      }
+    ]
+  },
+  "Melv": {
+    "scores": [
+      {
+        "theme": "Mathématiques",
+        "score": 100.0,
+        "date": "2026-10-23",
+        "time": "19:26"
+      },
+      {
+        "theme": "Mathématiques",
+        "score": 40.0,
+        "date": "2026-10-23",
+        "time": "19:27"
+      }
+    ]
+  },
+  "rim": {
+    "scores": [
+      {
+        "theme": "Géographie",
+        "score": 20.0,
+        "date": "2026-10-23",
+        "time": "19:44"
+      }
+    ]
+  },
+  "re": {
+    "scores": [
+      {
+        "theme": "Géographie",
+        "score": 40.0,
+        "date": "2026-10-23",
+        "time": "19:45"
+      }
+    ]
+  },
+  "op": {
+    "scores": [
+      {
+        "theme": "Géographie",
+        "score": 40.0,
+        "date": "2026-10-23",
+        "time": "19:51"
+      }
+    ]
+  },
+  "riham": {
+    "scores": [
+      {
+        "theme": "Géographie",
+        "score": 40.0,
+        "date": "2026-10-23",
+        "time": "19:54"
+      },
+      {
+        "theme": "Géographie",
+        "score": 40.0,
+        "date": "2026-10-23",
+        "time": "19:56"
       }
     ]
   }

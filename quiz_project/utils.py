@@ -1,8 +1,6 @@
-"""
-Fonctions utilitaires
-
-"""
 import json
+import csv
+import os
 
 
 # Etape1: Importer la data depuis un json
@@ -48,3 +46,22 @@ def demander_choix(message, nb_options) -> int:
             return choix
         print(f"Erreur: votre choix est invalide. "
               f"Veuillez entrer une valeur entre 1 et {nb_options}")
+
+# Etape4: scoreborad
+def sauver_csv(row):
+    """Sauvegarder un joueur dans le fichier csv en le classant correctement"""
+    path = "bonus/scoreboard.csv"
+    rows = []
+    file_exists = os.path.isfile(path)
+    if file_exists:
+        with open(path, "r", newline="", encoding="utf-8") as f:
+            reader = csv.reader(f)
+            # sauter la premiere ligne
+            next(reader)
+            rows = list(reader)
+    rows.append(row)
+    rows.sort(key=lambda r: float(r[2]), reverse=True)
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow(["Utilisateur", "Theme", "Score", "Date", "Time"])
+        writer.writerows(rows)
