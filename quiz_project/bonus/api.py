@@ -1,0 +1,4 @@
+"""
+Requête API externe
+
+"""
