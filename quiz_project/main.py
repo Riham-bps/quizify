@@ -5,6 +5,7 @@ Point d'entrée du programme
 
 from utils import importer_json, demander_choix
 from quiz import Quiz, transformer_questions
+from user import User
 import random
 
 NB_QUESTIONS_MIXTE = 10
@@ -39,7 +40,7 @@ def choisir_theme(questions_lst):
     return themes[choix - 1]
 
 
-def lancer_partie():
+def lancer_partie(user: User):
     """Lancer une partie de jeu"""
     data = importer_json("data/questions.json", [])
     questions_lst = transformer_questions(data)
@@ -59,6 +60,7 @@ def lancer_partie():
     quiz = Quiz(questions_partie, theme)
     quiz.lancer_quiz()
     quiz.voir_resume()
+    user.ajout_score(theme, quiz.compter_score())
 
 
 def main():
@@ -66,14 +68,15 @@ def main():
     Demande le nom du joueur
     Demande de faire un choix dans le menu"""
     nom = demander_nom()
+    user = User(nom)
     print(f"Bienvenue {nom} dans QUIZIFY")
     while True:
         afficher_menu()
         choix = demander_choix("Votre choix: ", 3)
         if choix == 1:
-            lancer_partie()
+            lancer_partie(user)
         elif choix == 2:
-            print("Bientot dispo")
+            user.voir_resultats()
             break
         elif choix == 3:
             print(f"Au revoir {nom}")

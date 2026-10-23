@@ -71,7 +71,8 @@ class Quiz:
         total_q_justes = len(self.reponses_justes)
         total_q_fausses = len(self.reponses_fausses)
         print(
-            f"\n========== RESULTATS DE CETTE PARTIE sous thème {self.theme} ==========")
+            f"\n == == == == == Résumé de votre partie sous "
+            "le thème {self.theme} == == == == ==")
         print(f"Score: {self.compter_score()}%")
         print("\nBonnes réponnes")
         for q in self.reponses_justes:

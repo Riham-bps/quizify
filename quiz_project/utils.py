@@ -44,7 +44,7 @@ def demander_choix(message, nb_options):
                   f"Veuillez entrer une valeur entre 1 et {nb_options} ")
             continue
         if 1 <= choix <= nb_options:
-            print(f"Choix {choix} enregistré")
+            # print(f"Choix {choix} enregistré")
             return choix
         print(f"Erreur: votre choix est invalide. "
               f"Veuillez entrer une valeur entre 1 et {nb_options}")
