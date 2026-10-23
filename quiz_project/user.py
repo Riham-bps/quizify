@@ -4,7 +4,7 @@ Gestion des utilisateurs et scores
 """
 
 from datetime import datetime
-from utils import sauver_en_json, importer_json
+from utils import sauver_en_json, importer_json, sauver_csv
 
 
 class User:
@@ -32,12 +32,15 @@ class User:
 
     def ajouter_score(self, theme: str, score: float) -> None:
         """Ajouter le score d'une partie à un jour"""
-        maintenant = datetime.now()  # date et heure locales
+        maintenant = datetime.now() # date et heure locales
+        date = maintenant.strftime("%Y-%m-%d")
+        time = maintenant.strftime("%H:%M") 
         lst_scores = self.data[self.nom]["scores"]
         lst_scores.append({"theme": theme, "score": score,
                           # Formatage personnalisé: 2026-10-23
-                           "date": maintenant.strftime("%Y-%m-%d"),
-                           "time": maintenant.strftime("%H:%M")})
+                           "date": date,
+                           "time": time})
+        sauver_csv([self.nom, theme, score, date, time])
         sauver_en_json(self.path, self.data)
 
     def voir_resultats(self) -> None:

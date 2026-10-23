@@ -47,7 +47,7 @@ def demander_choix(message, nb_options) -> int:
         print(f"Erreur: votre choix est invalide. "
               f"Veuillez entrer une valeur entre 1 et {nb_options}")
 
-# Etape4: scoreborad
+# Etape4: sauvegarder ce fichier à chaque score créé -> voir user
 def sauver_csv(row):
     """Sauvegarder un joueur dans le fichier csv en le classant correctement"""
     path = "bonus/scoreboard.csv"
@@ -57,7 +57,7 @@ def sauver_csv(row):
         with open(path, "r", newline="", encoding="utf-8") as f:
             reader = csv.reader(f)
             # sauter la premiere ligne
-            next(reader)
+            next(reader, None)
             rows = list(reader)
     rows.append(row)
     rows.sort(key=lambda r: float(r[2]), reverse=True)
