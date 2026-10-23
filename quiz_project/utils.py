@@ -34,17 +34,17 @@ def sauver_en_json(path, data):
 
 # Etape3: Vérifier si la réponse est validé parmi les choixs
 def demander_choix(message, nb_options):
-    """Choisir un nombre valide parmi les choixs"""
+    """Choisir un nombre valide parmi les choix"""
     while True:
         reponse = input(message).strip()
         try:
             choix = int(reponse)
         except ValueError:
-            print(f"Erreur: valeur invalide de la saisie."
+            print(f"Erreur: valeur invalide de la saisie"
                   f"Veuillez entrer une valeur entre 1 et {nb_options} ")
             continue
         if 1 <= choix <= nb_options:
-            print(f"Choix {choix} enregistré.")
+            print(f"Choix {choix} enregistré")
             return choix
-        print(f"Erreur: votre choix est invalide."
+        print(f"Erreur: votre choix est invalide"
               f"Veuillez entrer une valeur entre 1 et {nb_options}")
