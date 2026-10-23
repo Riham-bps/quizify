@@ -38,6 +38,9 @@ def lancer_partie():
 
 
 def main():
+    """Point d'entrée du programme
+    Demande le nom du joueur
+    Demande de faire un choix dans le menu"""
     nom = demander_nom()
     print(f"Bienvenue {nom} dans QUIZIFY")
     while True:
