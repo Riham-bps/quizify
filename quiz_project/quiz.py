@@ -4,6 +4,10 @@ Classes Quiz, Questions, etc
 """
 
 from utils import demander_choix, importer_json
+import random
+
+NB_QUESTIONS_MIXTE = 10
+NB_QUESTIONS_THEME = 5
 
 
 class Question:
@@ -20,19 +24,19 @@ class Question:
         self.options = options
         self.reponse = reponse
 
-    def afficher_question(self):
+    def afficher_question(self) -> None:
         """Poser la question au joueur"""
         print(f"{self.question}")
         for i, option in enumerate(self.options):
             print(f"{i + 1}- {option}")
 
-    def saisir_reponse(self):
+    def saisir_reponse(self) -> int:
         """Saisir la réponse du joueur"""
         choix = demander_choix("Quel est votre choix? ",
                                nb_options=len(self.options))
         return choix
 
-    def verifier_reponse(self, choix: int):
+    def verifier_reponse(self, choix: int) -> bool:
         """Vérifier si la réponse du joueur est correcte"""
         return self.reponse == self.options[choix - 1]
 
@@ -46,7 +50,7 @@ class Quiz:
         self.reponses_fausses = []
         self.theme = theme
 
-    def lancer_quiz(self):
+    def lancer_quiz(self) -> None:
         """Poser la totalité des questions du quiz"""
         for q in self.questions_lst:
             q.afficher_question()
@@ -58,21 +62,21 @@ class Quiz:
                 print(f"Mauvaise réponse \n")
                 self.reponses_fausses.append(q)
 
-    def compter_score(self):
+    def compter_score(self) -> float:
         """Calculer le score du joueur"""
         if len(self.questions_lst) == 0:
             return 0
         score = len(self.reponses_justes) / len(self.questions_lst) * 100
         return round(score, 2)
 
-    def voir_resume(self):
+    def voir_resume(self) -> None:
         """Voir le résumé de la partie"""
         total_q = len(self.questions_lst)
         total_q_justes = len(self.reponses_justes)
         total_q_fausses = len(self.reponses_fausses)
         print(
             f"\n == == == == == Résumé de votre partie sous "
-            "le thème {self.theme} == == == == ==")
+            f"le thème {self.theme} == == == == ==")
         print(f"Score: {self.compter_score()}%")
         print("\nBonnes réponnes")
         for q in self.reponses_justes:
@@ -84,7 +88,7 @@ class Quiz:
         print("\n===============================================")
 
 
-def transformer_questions(data) -> list:
+def transformer_questions(data) -> list[Question]:
     """Transformer les questions JSON en liste de classes QUESTION"""
     questions_lst = []
     for dict_q in data:
@@ -100,9 +104,20 @@ def transformer_questions(data) -> list:
             # keyError: ex: Question manque clée réponse
             # -> je passe cette question
             print("Erreur: Une question avec une clée manquante")
-
     return questions_lst
 
+
+def filtrer_questions(questions_lst, theme) -> list[Question]:
+    """Filtrer les questions par theme"""
+    if theme == "Mixte":
+        questions_partie = questions_lst[:]
+        nb = NB_QUESTIONS_MIXTE
+    else:
+        questions_partie = [q for q in questions_lst if q.theme == theme]
+        nb = NB_QUESTIONS_THEME
+    random.shuffle(questions_partie)
+    questions_partie = questions_partie[:nb]
+    return questions_partie
 
 # data = importer_json("data/questions.json", [])
 # questions_lst = transformer_questions(data)

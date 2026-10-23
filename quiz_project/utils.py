@@ -6,7 +6,7 @@ import json
 
 
 # Etape1: Importer la data depuis un json
-def importer_json(path, defaut_path):
+def importer_json(path, defaut_path=None):
     """Importer un fichier JSON"""
     try:
         with open(path, "r", encoding="utf-8") as f:
@@ -33,7 +33,7 @@ def sauver_en_json(path, data):
 
 
 # Etape3: Vérifier si la réponse est validé parmi les choixs
-def demander_choix(message, nb_options):
+def demander_choix(message, nb_options) -> int:
     """Choisir un nombre valide parmi les choix"""
     while True:
         reponse = input(message).strip()

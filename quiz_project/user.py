@@ -26,11 +26,11 @@ class User:
         if not self.existe_user():
             self.data[self.nom] = {"scores": []}
 
-    def existe_user(self):
+    def existe_user(self) -> bool:
         """Vérifier si joueur est déjà enregistré dans ma db"""
         return self.nom in self.data
 
-    def ajout_score(self, theme: str, score: float):
+    def ajouter_score(self, theme: str, score: float) -> None:
         """Ajouter le score d'une partie à un jour"""
         maintenant = datetime.now()  # date et heure locales
         lst_scores = self.data[self.nom]["scores"]
@@ -40,7 +40,7 @@ class User:
                            "time": maintenant.strftime("%H:%M")})
         sauver_en_json(self.path, self.data)
 
-    def voir_resultats(self):
+    def voir_resultats(self) -> None:
         """Afficher les résultats du joueur"""
         scores = self.data[self.nom]["scores"]
         if not scores:
@@ -52,5 +52,11 @@ class User:
                 f"{partie['theme']} | {partie['score']}%")
 
 
-# u = User("Riham")
-# print(u.data)
+# Interface QUIZIFY
+def demander_nom() -> str:
+    """Demander nom du joueur"""
+    nom = input("Quel est votre nom: ").strip()
+    while not nom:
+        print("Erreur: le nom ne peut pas être vide")
+        nom = input("Quel est votre nom: ").strip()
+    return nom

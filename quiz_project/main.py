@@ -4,24 +4,11 @@ Point d'entrée du programme
 """
 
 from utils import importer_json, demander_choix
-from quiz import Quiz, transformer_questions
-from user import User
-import random
-
-NB_QUESTIONS_MIXTE = 10
-NB_QUESTIONS_THEME = 5
+from quiz import Quiz, transformer_questions, filtrer_questions
+from user import User, demander_nom
 
 
-def demander_nom():
-    """Demander nom du joueur"""
-    nom = input("Quel est votre nom: ").strip()
-    while not nom:
-        print("Erreur: le nom ne peut pas être vide")
-        nom = input("Quel est votre nom: ").strip()
-    return nom
-
-
-def afficher_menu():
+def afficher_menu() -> None:
     """Afficher le menu du quiz"""
     print("\n=========== QUIZIFY ===========")
     print("1. Jouer")
@@ -29,7 +16,7 @@ def afficher_menu():
     print("3. Quitter")
 
 
-def choisir_theme(questions_lst):
+def choisir_theme(questions_lst) -> str:
     """Choisir le thème du quiz"""
     themes = sorted({q.theme for q in questions_lst})
     themes.append("Mixte")
@@ -40,30 +27,23 @@ def choisir_theme(questions_lst):
     return themes[choix - 1]
 
 
-def lancer_partie(user: User):
+def lancer_partie(user: User) -> None:
     """Lancer une partie de jeu"""
     data = importer_json("data/questions.json", [])
     questions_lst = transformer_questions(data)
     if len(questions_lst) == 0:
-        print("Aucune question n'est disponible."
+        print("Aucune question n'est disponible. "
               "La liste des questions est vide!")
         return
     theme = choisir_theme(questions_lst)
-    if theme == "Mixte":
-        questions_partie = questions_lst[:]
-        nb = NB_QUESTIONS_MIXTE
-    else:
-        questions_partie = [q for q in questions_lst if q.theme == theme]
-        nb = NB_QUESTIONS_THEME
-    random.shuffle(questions_partie)
-    questions_partie = questions_partie[:nb]
+    questions_partie = filtrer_questions(questions_lst, theme)
     quiz = Quiz(questions_partie, theme)
     quiz.lancer_quiz()
     quiz.voir_resume()
-    user.ajout_score(theme, quiz.compter_score())
+    user.ajouter_score(theme, quiz.compter_score())
 
 
-def main():
+def main() -> None:
     """Point d'entrée du programme
     Demande le nom du joueur
     Demande de faire un choix dans le menu"""
@@ -77,7 +57,6 @@ def main():
             lancer_partie(user)
         elif choix == 2:
             user.voir_resultats()
-            break
         elif choix == 3:
             print(f"Au revoir {nom}")
             break
