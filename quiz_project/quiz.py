@@ -64,6 +64,22 @@ class Quiz:
         score = len(self.reponses_justes) / len(self.questions_lst) * 100
         return round(score, 2)
 
+    def voir_resultats(self):
+        """Voir les résultats du joueur"""
+        total_q = len(self.questions_lst)
+        total_q_justes = len(self.reponses_justes)
+        total_q_fausses = len(self.reponses_fausses)
+        print("\n========== RESULTATS DE CETTE PARTIE ==========")
+        print(f"Score: {self.compter_score()}%")
+        print("\nBonnes réponnes")
+        for q in self.reponses_justes:
+            print(f"{q.question}")
+        print("\nMauvaises réponnes")
+        for q in self.reponses_fausses:
+            print(f"{q.question}")
+            print(f"La bonne réponse est : {q.reponse}")
+        print("\n===============================================")
+
 
 def transformer_questions(data):
     """Transformer les questions JSON en liste de classes QUESTION"""
