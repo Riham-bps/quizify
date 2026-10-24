@@ -100,6 +100,9 @@ def transformer_questions(data) -> list[Question]:
                          dict_q["question"],
                          dict_q["options"],
                          dict_q["reponse"])
+            if not q.options or q.reponse not in q.options:
+                print(f"Erreur: question {q.id} invalide. Question ignorée")
+                continue
             questions_lst.append(q)
         except (KeyError, TypeError):
             # TypeError: format dict non respectée

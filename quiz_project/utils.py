@@ -18,6 +18,7 @@ def importer_json(path, defaut_path=None):
         return defaut_path
     except OSError as e:
         print(f"Erreur de lecture du fichier : {e}")
+        return defaut_path
 
 
 # Etape2: Sauvegarder la data dans un json
@@ -47,20 +48,24 @@ def demander_choix(message, nb_options) -> int:
         print(f"Erreur: votre choix est invalide. "
               f"Veuillez entrer une valeur entre 1 et {nb_options}")
 
+
 # Etape4: sauvegarder ce fichier à chaque score créé -> voir user
 def sauver_csv(row, path="bonus/scoreboard.csv"):
     """Sauvegarder un joueur dans le fichier csv en le classant correctement"""
-    rows = []
-    file_exists = os.path.isfile(path)
-    if file_exists:
-        with open(path, "r", newline="", encoding="utf-8") as f:
-            reader = csv.reader(f)
-            # sauter la premiere ligne
-            next(reader, None)
-            rows = list(reader)
-    rows.append(row)
-    rows.sort(key=lambda r: float(r[2]), reverse=True)
-    with open(path, "w", newline="", encoding="utf-8") as f:
-        writer = csv.writer(f)
-        writer.writerow(["Utilisateur", "Theme", "Score", "Date", "Time"])
-        writer.writerows(rows)
+    try:
+        rows = []
+        file_exists = os.path.isfile(path)
+        if file_exists:
+            with open(path, "r", newline="", encoding="utf-8") as f:
+                reader = csv.reader(f)
+                # sauter la premiere ligne
+                next(reader, None)
+                rows = list(reader)
+        rows.append(row)
+        rows.sort(key=lambda r: float(r[2]), reverse=True)
+        with open(path, "w", newline="", encoding="utf-8") as f:
+            writer = csv.writer(f)
+            writer.writerow(["Utilisateur", "Theme", "Score", "Date", "Time"])
+            writer.writerows(rows)
+    except (OSError, ValueError, IndexError) as e:
+        print(f"Erreur: sauvegarde csv échouée : {e}")
