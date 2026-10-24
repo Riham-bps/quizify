@@ -8,7 +8,6 @@ L’utilisateur pourra répondre à des quiz thématiques, suivre sa progression
 ## Prérequis
 
 - Python 3.10 ou plus
-- Module `requests` (uniquement pour le bonus API)
 
 ## Lancer le projet
 
@@ -16,6 +15,19 @@ L’utilisateur pourra répondre à des quiz thématiques, suivre sa progression
 cd quiz_project
 python3 main.py
 ```
+
+## Lancer les tests
+
+Depuis le dossier `quiz_project` :
+
+```
+python3 -m tests.test_quiz
+python3 -m tests.test_user
+python3 -m tests.test_utils
+```
+Les résulats des tests ne sont pas sauvegardés dans les vrais fichiers des données json et csv.
+Ils sont sauveagrdés dans un dossier temporaire de Python.
+
 
 ## Fonctionnalités
 
@@ -29,10 +41,9 @@ python3 main.py
 
 ### Bonus
 
-- **Timer** : temps limité pour répondre à chaque question
-- **API externe** : chargement de questions depuis Open Trivia Database
 - **Quiz personnalisés** : choix du thème selon les préférences de l'utilisateur
 - **Scoreboard global** : classement de tous les joueurs dans `bonus/scoreboard.csv`
+
 
 ## Architecture du projet
 
@@ -46,18 +57,28 @@ quiz_project/
 │   ├── questions.json   # Banque de questions
 │   └── utilisateurs.json # Progression des utilisateurs
 └── bonus/
-    ├── timer.py         # Gestion du temps
-    ├── api.py           # Requête API externe
-    └── scoreboard.csv   # Tableau des scores global
+│   ├── timer.py         # Gestion du temps
+│   ├── api.py           # Requête API externe
+│   └── scoreboard.csv   # Tableau des scores global
+├── tests/
+│   ├── test_quiz        # Tests des questions, du quiz, du score et du filtrage
+│   └── test_user        # Tests des joueurs, ajout de score
+│   └── test_utils       # Tests JSON, CSV et saisies du joueur
+├── .gitignore           # Fichiers ignorés
+├── README.me            # Documentation du projet
 ```
+
+### Fichiers ignorés
+- Le fichier `.gitignore` contient les fichiers générés automatiquement comme: `__pycache__/`
 
 ## Gestion des erreurs
 
 - Choix invalide dans le menu ou dans les réponses → message d'erreur et nouvelle saisie
 - `questions.json` absent ou mal formé → message clair, le programme ne plante pas
+- Question invalide (options vides, réponse absente) : question ignorée
 - `utilisateurs.json` absent → créé automatiquement
-- API indisponible (bonus) → retour aux questions locales
-- `Ctrl+C` → sortie propre du programme
+- `Ctrl+C` ou `Ctrl+D` → sortie propre du programme
+- Echec de sauvegarde du scoreboard : message erreur sans interrompre la continuité du programme
 
 ## Workflow Git
 
