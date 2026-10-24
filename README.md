@@ -91,6 +91,7 @@ quiz_project/
 
 - `feat: description de la fonctionnalité` : ajouter une fonctionnalité
 - `fix: description du bug` : corriger un bug
+- `style: corrections pycodestyle` : respecter la convention PEP8 python
 - `docs: mise à jour du README` : modifier le README
 
 ## Auteur
