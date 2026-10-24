@@ -12,6 +12,12 @@
         "score": 60.0,
         "date": "2026-10-24",
         "time": "11:29"
+      },
+      {
+        "theme": "Géographie",
+        "score": 0.0,
+        "date": "2026-10-24",
+        "time": "11:40"
       }
     ]
   },
@@ -56,6 +62,26 @@
         "score": 100.0,
         "date": "2026-10-24",
         "time": "09:53"
+      }
+    ]
+  },
+  "zizou": {
+    "scores": [
+      {
+        "theme": "Histoire",
+        "score": 60.0,
+        "date": "2026-10-24",
+        "time": "11:45"
+      }
+    ]
+  },
+  "rem": {
+    "scores": [
+      {
+        "theme": "Géographie",
+        "score": 40.0,
+        "date": "2026-10-24",
+        "time": "11:48"
       }
     ]
   }

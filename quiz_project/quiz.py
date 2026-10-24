@@ -82,7 +82,7 @@ class Quiz:
         print("\nBONNES REPONSES")
         print("--------------------")
         for q in self.reponses_justes:
-            print(f"{q.question}\n")
+            print(f"{q.question} -> {q.reponse}\n")
         print("\nMAUVAISES REPONSES")
         print("--------------------")
         for q in self.reponses_fausses:
