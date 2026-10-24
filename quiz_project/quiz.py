@@ -51,23 +51,6 @@ class Quiz:
         self.reponses_fausses = []
         self.theme = theme
 
-    # def lancer_quiz(self) -> None:
-    #     """Poser la totalité des questions du quiz"""
-    #     for q in self.questions_lst:
-    #         q.afficher_question()
-    #         print(f"Vous avez {TEMPS_MAX} secondes")
-    #         choix, duree, duree_lim = limiter_temps(
-    #             q.saisir_reponse, TEMPS_MAX)
-    #         if not duree_lim:
-    #             print(f"Temps écoulé")
-    #             self.reponses_fausses.append(q)
-    #         if q.verifier_reponse(choix):
-    #             print(f"Bonne réponse \n")
-    #             self.reponses_justes.append(q)
-    #         else:
-    #             print(f"Mauvaise réponse \n")
-    #             self.reponses_fausses.append(q)
-
     def lancer_quiz(self) -> None:
         """Poser la totalité des questions du quiz"""
         for q in self.questions_lst:

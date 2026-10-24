@@ -40,7 +40,7 @@ class User:
                           # Formatage personnalisé: 2026-10-23
                            "date": date,
                            "time": time})
-        sauver_csv([self.nom, theme, score, date, time])
+        sauver_csv([self.nom, theme, score, date, time], path="bonus/scoreboard.csv")
         sauver_en_json(self.path, self.data)
 
     def voir_resultats(self) -> None:

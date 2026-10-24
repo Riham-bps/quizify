@@ -48,9 +48,8 @@ def demander_choix(message, nb_options) -> int:
               f"Veuillez entrer une valeur entre 1 et {nb_options}")
 
 # Etape4: sauvegarder ce fichier à chaque score créé -> voir user
-def sauver_csv(row):
+def sauver_csv(row, path="bonus/scoreboard.csv"):
     """Sauvegarder un joueur dans le fichier csv en le classant correctement"""
-    path = "bonus/scoreboard.csv"
     rows = []
     file_exists = os.path.isfile(path)
     if file_exists:
